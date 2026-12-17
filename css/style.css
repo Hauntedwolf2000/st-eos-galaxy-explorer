@@ -624,3 +624,10 @@ body.cockpit .holo{padding:4px 8px!important}body.cockpit .ribbon{margin-left:0;
 .fb.note,.fb.show.note{display:none!important}
 .acts #bGo,.acts #bBack{position:relative;z-index:3}.mid{z-index:1;overflow:hidden;margin:0 6px;min-width:0}
 .acts{column-gap:18px!important}
+
+/* v13: static reference picture instead of simulations */
+.refimg{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px 10px;border:1px solid #2aa8ff55;border-radius:12px;background:radial-gradient(ellipse at 50% 60%,#1b63d433,#050b22cc 70%)}
+.refimg img{width:auto;max-width:100%;height:clamp(96px,26vh,260px);object-fit:contain;filter:drop-shadow(0 6px 16px #000b)}
+.refimg figcaption{font:700 12px/1.2 Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#8fd6ff;text-align:center}
+body.cockpit .refimg img{height:clamp(150px,36vh,320px)}body.cockpit .refimg figcaption{font-size:15px}
+body.cockpit .fit-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}

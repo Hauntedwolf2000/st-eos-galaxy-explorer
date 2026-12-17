@@ -11,71 +11,71 @@ const ACTS = [
 { ms:0, q:"What shape do planetary orbits around the Sun follow?", best:"b", scene:"",
   items:[["a","Circle"],["b","Ellipse"],["c","Spiral"]],
   win:"Planets travel in ellipses, slightly squashed circles, with the Sun off to one side.",
-  pre:{ kind:"orbit" } },
+  pre:{ kind:"ref", img:"planets/star.webp", cap:"The Sun and its planets" } },
 { ms:0, q:"What force keeps planets in orbit around the Sun?", best:"a", scene:"",
   items:[["a","Gravity"],["b","Magnetism"],["c","Inertia"]],
   win:"The Sun's gravity keeps pulling planets inward, so they curve around it instead of flying off.",
-  pre:{ kind:"tether" } },
+  pre:{ kind:"ref", img:"planets/star.webp", cap:"The Sun" } },
 { ms:0, q:"Why do planets closer to the Sun orbit faster than those farther away?", best:"b", scene:"",
   items:[["a","They are smaller"],["b","Sun's gravity is stronger"],["c","They spin faster"]],
   win:"Closer in, the Sun's gravity is stronger, so planets must move faster to stay in orbit.",
-  pre:{ kind:"race" } },
+  pre:{ kind:"ref", img:"planets/jupiter.webp", cap:"A planet in the solar system" } },
 { ms:0, q:"If Earth's orbit changed and it moved farther from the Sun, what might happen?", best:"a", scene:"",
   items:[["a","Earth's temperature would drop"],["b","Earth's atmosphere would thicken"],["c","Earth would speed up around the orbit"]],
   win:"Farther from the Sun means less sunlight and heat, so Earth would get colder.",
-  pre:{ kind:"thermo" } },
+  pre:{ kind:"ref", img:"planets/star.webp", cap:"Sunlight reaching Earth" } },
 
 /* ===== ms1 · Moon Crater Field ===== */
 { ms:1, q:"What caused the craters on the Moon's surface?", best:"c", scene:"",
   items:[["a","Ocean waves hitting the Moon"],["b","Earthquakes on the Moon"],["c","Impact from asteroids and meteors"]],
   win:"Asteroids and meteors crashed into the Moon. With no air to slow them, every hit left a crater.",
-  pre:{ kind:"impact" } },
+  pre:{ kind:"ref", img:"planets/moon.webp", cap:"The Moon" } },
 { ms:1, q:"Which material would best represent the texture and shape of lunar craters?", best:"b", scene:"",
   items:[["a","Cotton"],["b","Clay"],["c","Paper"]],
   win:"Clay keeps its dent and raised rim, just like soil on the Moon.",
-  pre:{ kind:"press" } },
+  pre:{ kind:"ref", img:"planets/moon.webp", cap:"A lunar surface" } },
 { ms:1, q:"Why are some lunar craters bigger than others?", best:"a", scene:"",
   items:[["a","Bigger craters are made by faster or larger objects."],["b","Bigger craters form where the Moon's surface is softer."],["c","Bigger craters grow larger over time."]],
   win:"A faster or larger object carries more energy, so it digs a wider crater.",
-  pre:{ kind:"crlab" } },
+  pre:{ kind:"ref", img:"planets/moon.webp", cap:"Craters of different sizes" } },
 
 /* ===== ms2 · Satellite Yard ===== */
 { ms:2, q:"Which component in the satellite subsystem provides power?", best:"b", scene:"",
   items:[["a","Antennas"],["b","Solar panels"],["c","Thrusters"]],
   win:"Solar panels turn sunlight into the electricity that runs the satellite.",
-  pre:{ kind:"hot" } },
+  pre:{ kind:"ref", img:"planets/ufo.webp", cap:"A satellite" } },
 { ms:2, q:"Which component helps a satellite communicate?", best:"c", scene:"",
   items:[["a","Solar panels"],["b","Payload"],["c","Antennas"]],
   win:"Antennas send and receive radio signals, so the satellite can talk to Earth.",
-  pre:{ kind:"aim" } },
+  pre:{ kind:"ref", img:"planets/ufo.webp", cap:"A satellite in orbit" } },
 { ms:2, q:"A satellite suddenly drifts off its planned orbit. Which subsystem likely failed?", best:"b", scene:"",
   items:[["a","Communication System"],["b","Propulsion System"],["c","Power System"]],
   win:"Propulsion keeps a satellite on its path. If it fails, the satellite drifts.",
-  pre:{ kind:"diag" } },
+  pre:{ kind:"ref", img:"planets/ufo.webp", cap:"A satellite off its path" } },
 
 /* ===== ms3 · Rocket Launch Pad ===== */
 { ms:3, q:"What force helps rockets lift off from the ground?", best:"c", scene:"",
   items:[["a","Friction"],["b","Gravity"],["c","Thrust"]],
   win:"Thrust from the engines pushes the rocket up, stronger than its weight pulling down.",
-  pre:{ kind:"liftoff" } },
+  pre:{ kind:"ref", img:"craft/rocket.webp", cap:"A rocket on the launch pad" } },
 { ms:3, q:"Which material is best for rocket heat shields?", best:"a", scene:"",
   items:[["a","Ceramic tiles"],["b","Plastic sheets"],["c","Glass panels"]],
   win:"Ceramic tiles resist extreme heat, so they protect the rocket when it re-enters the air.",
-  pre:{ kind:"shield" } },
+  pre:{ kind:"ref", img:"craft/rocket.webp", cap:"A rocket returning to Earth" } },
 { ms:3, q:"Evaluate why solid and liquid fuels are both used in modern rockets.", best:"b", scene:"",
   items:[["a","Solid fuel is more powerful"],["b","Liquid fuel allows control"],["c","Both are equally efficient"]],
   win:"Solid fuel gives a big simple push, and liquid fuel can be throttled and stopped, which gives control.",
-  pre:{ kind:"fuel" } },
+  pre:{ kind:"ref", img:"craft/rocket.webp", cap:"A modern rocket" } },
 
 /* ===== ms4 · Mars Mission Deck ===== */
 { ms:4, q:"What is the role of an astronaut in a rocket mission?", best:"a", scene:"",
   items:[["a","Control spacecraft operations"],["b","Build the rocket in space"],["c","Reduce spacecraft weight"]],
   win:"Astronauts operate and control the spacecraft during the mission.",
-  pre:{ kind:"crew" } },
+  pre:{ kind:"ref", img:"Characters/guide-half.webp", cap:"An astronaut" } },
 { ms:4, q:"If you could improve a rocket's design for Mars exploration, what factor should you prioritise?", best:"a", scene:"",
   items:[["a","Fuel efficiency"],["b","Stronger heat shielding"],["c","More astronaut seating"],["d","Lightweight materials"]],
   win:"Mars is very far away. Efficient fuel use lets the rocket carry what it needs and still get there.",
-  pre:{ kind:"budget" } }
+  pre:{ kind:"ref", img:"planets/mars.webp", cap:"Mars" } }
 ];
 
 /* Five milestones */
@@ -369,159 +369,10 @@ function buildAct(act, plan, refs, api) {
 }
 
 
-/* ================= SPACE TECH PRE-TASKS : one hands-on mini-simulation per question ================= */
-const loop = (m, fn) => { const t0 = performance.now(); const f = t => { if (!m.isConnected) return; fn((t - t0) / 1000); requestAnimationFrame(f); }; requestAnimationFrame(f); };
-const hd = t => `<div class="pre-h">${t}</div>`;
-const sunSVG = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r + 7}" fill="#ffb02033"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#sunG)"/>`;
-const defs = `<defs><radialGradient id="sunG"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#ff9d1a"/></radialGradient><radialGradient id="earG" cx=".35" cy=".35"><stop offset="0" stop-color="#8fd0ff"/><stop offset="1" stop-color="#1a5fb4"/></radialGradient></defs>`;
-const xb = (txt, cls) => `<button class="x-btn ${cls || ''}">${txt}</button>`;
-
-/* 1 · orbit shape: launch a planet and watch its path */
-PRE.orbit = (p, m, api) => {
-  let ran = false; const a = 132, b = 56, c = Math.sqrt(a * a - b * b);
-  m.innerHTML = `<div class="pre">${hd('Launch the planet and watch the path it draws around the Sun.')}<div class="xs"><svg viewBox="0 0 320 150">${defs}<ellipse cx="160" cy="75" rx="${a}" ry="${b}" class="x-path" id="oP"/>${sunSVG(160 - c, 75, 11)}<circle id="oPl" cx="${160 + a}" cy="75" r="8" fill="url(#earG)"/></svg>${xb('Launch planet')}</div></div>`;
-  const pl = $('#oPl', m), path = $('#oP', m); path.style.strokeDasharray = '0 2000';
-  $('.x-btn', m).onclick = () => { if (ran) return; ran = true; api.touch(); api.sfx('launch'); const L = 2 * Math.PI * Math.sqrt((a * a + b * b) / 2);
-    loop(m, t => { const th = t * 1.1; pl.setAttribute('cx', 160 + a * Math.cos(th)); pl.setAttribute('cy', 75 + b * Math.sin(th)); path.style.strokeDasharray = `${Math.min(L, th / 6.283 * L)} 2000`; }); };
-  return { done: () => ran, msg: () => 'Press Launch planet and watch its path.' };
-};
-
-/* 2 · what keeps the planet in orbit: switch the pull on and off */
-PRE.tether = (p, m, api) => {
-  let on = true, offSeen = false, back = false, ang = 0, x = 212, y = 75, vx = 0, vy = 0, last = 0;
-  m.innerHTML = `<div class="pre">${hd('Switch the Sun\'s pull OFF and ON. Watch what the planet does.')}<div class="xs"><svg viewBox="0 0 320 150">${defs}<circle cx="160" cy="75" r="52" class="x-path"/>${sunSVG(160, 75, 13)}<line id="tL" x1="160" y1="75" x2="160" y2="75" class="x-tether"/><circle id="tP" r="8" fill="url(#earG)"/></svg>${xb('Sun\'s pull: ON', 'on')}</div></div>`;
-  const pl = $('#tP', m), ln = $('#tL', m), btn = $('.x-btn', m);
-  const put = () => { pl.setAttribute('cx', x); pl.setAttribute('cy', y); ln.setAttribute('x2', x); ln.setAttribute('y2', y); ln.style.opacity = on ? 1 : 0; };
-  put();
-  loop(m, t => { const dt = Math.min(.05, t - last); last = t; if (on) { ang += dt * 1.6; x = 160 + 52 * Math.cos(ang); y = 75 + 52 * Math.sin(ang); } else { x += vx * dt; y += vy * dt; } put(); });
-  btn.onclick = () => { api.touch(); api.sfx('click'); on = !on; btn.textContent = 'Sun\'s pull: ' + (on ? 'ON' : 'OFF'); btn.classList.toggle('on', on);
-    if (!on) { offSeen = true; vx = -Math.sin(ang) * 83; vy = Math.cos(ang) * 83; } else { if (offSeen) back = true; x = 160 + 52 * Math.cos(ang); y = 75 + 52 * Math.sin(ang); } };
-  return { done: () => offSeen && back, msg: () => offSeen ? 'Now switch the pull back ON.' : 'Switch the Sun\'s pull OFF and watch.' };
-};
-
-/* 3 · closer planets orbit faster: race */
-PRE.race = (p, m, api) => {
-  let go = false, T = 0; const R = [22, 40, 58], P = [2.2, 5, 9.5], cols = ['#ff9d6b', '#6fc4ff', '#c9a6ff'];
-  m.innerHTML = `<div class="pre">${hd('Start the race. Count the laps each planet completes.')}<div class="xs row"><svg viewBox="0 0 160 150">${defs}${R.map(r => `<circle cx="80" cy="75" r="${r}" class="x-path"/>`).join('')}${sunSVG(80, 75, 8)}${R.map((r, i) => `<circle class="rc" r="5" fill="${cols[i]}" cx="${80 + r}" cy="75"/>`).join('')}</svg><div class="x-side"><div class="x-lap" style="color:${cols[0]}">Inner planet <b>0</b></div><div class="x-lap" style="color:${cols[1]}">Middle planet <b>0</b></div><div class="x-lap" style="color:${cols[2]}">Outer planet <b>0</b></div>${xb('Start race')}</div></div></div>`;
-  const dots = $$('.rc', m), laps = $$('.x-lap b', m);
-  $('.x-btn', m).onclick = () => { if (go) return; go = true; api.touch(); api.sfx('launch'); loop(m, t => { T = t; dots.forEach((d, i) => { const a = t / P[i] * 6.283; d.setAttribute('cx', 80 + R[i] * Math.cos(a)); d.setAttribute('cy', 75 + R[i] * Math.sin(a)); laps[i].textContent = Math.floor(t / P[i]); }); }); };
-  return { done: () => go && T > 4, msg: () => go ? 'Keep watching for a few more seconds.' : 'Press Start race and watch the laps.' };
-};
-
-/* 4 · move Earth away: temperature */
-PRE.thermo = (p, m, api) => {
-  let max = 1;
-  m.innerHTML = `<div class="pre">${hd('Slide Earth farther from the Sun and read the thermometer.')}<div class="xs row"><svg viewBox="0 0 260 110">${defs}${sunSVG(26, 55, 22)}<circle id="thE" cx="95" cy="55" r="9" fill="url(#earG)"/></svg><div class="x-side"><div class="x-therm"><i></i></div><div class="x-out"><b id="thT">15</b> °C</div></div></div><input type="range" min="100" max="170" value="100" class="x-range"><div class="x-cap">Distance from the Sun: <b id="thD">1.0</b> × today</div></div>`;
-  const inp = $('input', m), E = $('#thE', m), T = $('#thT', m), Dd = $('#thD', m), fill = $('.x-therm i', m);
-  fill.style.height = '54%'; fill.style.background = '#ff9d6b';
-  inp.oninput = () => { const d = inp.value / 100; max = Math.max(max, d); E.setAttribute('cx', 95 + (d - 1) * 160 / .7); const t = Math.round(15 + (1 / (d * d) - 1) * 45); T.textContent = t; Dd.textContent = d.toFixed(1); fill.style.height = Math.max(8, Math.min(100, 40 + t * .9)) + '%'; fill.style.background = t < 0 ? '#6fc4ff' : '#ff9d6b'; api.touch(); };
-  return { done: () => max >= 1.5, msg: () => 'Slide Earth right out to 1.5 times today\'s distance.' };
-};
-
-/* 5 · impacts make craters */
-PRE.impact = (p, m, api) => {
-  let n = 0, busy = false;
-  m.innerHTML = `<div class="pre">${hd('Send asteroids at the Moon. Drop at least three and look at the ground.')}<div class="xs"><svg viewBox="0 0 320 130"><rect width="320" height="130" fill="#0a0e24"/><path d="M0 100 Q80 92 160 100 T320 98 V130 H0Z" fill="#9aa0ad"/><g id="cr"></g><circle id="ast" r="6" fill="#d9a066" cx="40" cy="-10"/></svg>${xb('Drop asteroid')}</div><div class="x-cap">Craters made: <b id="cn">0</b></div></div>`;
-  const ast = $('#ast', m), cr = $('#cr', m);
-  $('.x-btn', m).onclick = () => { if (busy) return; busy = true; api.touch(); api.sfx('launch'); const x = 40 + Math.random() * 240, w = 10 + Math.random() * 14;
-    ast.setAttribute('cx', x); let y = -10; const t0 = performance.now();
-    const fall = t => { const k = Math.min(1, (t - t0) / 550); ast.setAttribute('cy', -10 + k * 108); if (k < 1) return requestAnimationFrame(fall);
-      cr.insertAdjacentHTML('beforeend', `<ellipse cx="${x}" cy="100" rx="${w}" ry="${w * .32}" fill="#5d6270"/><ellipse cx="${x}" cy="98.5" rx="${w}" ry="${w * .22}" fill="none" stroke="#c8ccd6" stroke-width="1.5"/>`); ast.setAttribute('cy', -10); n++; $('#cn', m).textContent = n; api.sfx('drop'); busy = false; };
-    requestAnimationFrame(fall); };
-  return { done: () => n >= 3, msg: () => 'Drop at least three asteroids on the Moon.' };
-};
-
-/* 6 · which material keeps a crater: press a stamp into each slab */
-PRE.press = (p, m, api) => {
-  const mats = [['Cotton', '#f2f2f2', 'Springs back. No crater is left.'], ['Clay', '#b5764a', 'Keeps a deep dent with a raised rim.'], ['Paper', '#e8dfc6', 'Crumples. No clean crater shape.']], done = new Set();
-  m.innerHTML = `<div class="pre">${hd('Drag the crater stamp down onto each slab. Press all three.')}<div class="xs row3">${mats.map((s, i) => `<div class="slab" data-i="${i}"><div class="stamp"></div><div class="mat" style="background:${s[1]}"><span class="dent"></span></div><b>${s[0]}</b><em>&nbsp;</em></div>`).join('')}</div></div>`;
-  $$('.slab', m).forEach(sl => { const i = +sl.dataset.i, st = $('.stamp', sl); let y0 = null; st.style.touchAction = 'none';
-    const press = () => { if (done.has(i)) return; done.add(i); sl.classList.add('pressed', 'm' + i); $('em', sl).textContent = mats[i][2]; api.sfx('drop'); api.touch(); };
-    st.addEventListener('pointerdown', e => { y0 = e.clientY; st.setPointerCapture(e.pointerId); }); st.addEventListener('pointermove', e => { if (y0 != null && e.clientY - y0 > 14) { y0 = null; press(); } });
-    st.addEventListener('click', press); });
-  return { done: () => done.size === 3, msg: () => 'Press the stamp into every slab first.' };
-};
-
-/* 7 · crater lab: speed and size sliders */
-PRE.crlab = (p, m, api) => {
-  let s1 = false, s2 = false, sp = 30, sz = 30;
-  m.innerHTML = `<div class="pre">${hd('Change the rock\'s speed and size. Watch the crater.')}<div class="xs row"><svg viewBox="0 0 160 120"><rect width="160" height="120" fill="#0a0e24"/><path d="M0 92h160v28H0z" fill="#9aa0ad"/><ellipse id="lc" cx="80" cy="92" rx="16" ry="5" fill="#5d6270"/><circle id="lr" cx="80" cy="40" r="7" fill="#d9a066"/></svg><div class="x-side"><label>Speed<input type="range" id="sa" min="10" max="100" value="30" class="x-range"></label><label>Size<input type="range" id="sb" min="10" max="100" value="30" class="x-range"></label><div class="x-out">Crater width <b id="lw">15</b> km</div></div></div></div>`;
-  const upd = () => { const w = 4 + (sp / 100 * .55 + sz / 100 * .9) * 46; $('#lc', m).setAttribute('rx', w / 2 + 6); $('#lc', m).setAttribute('ry', (w / 2 + 6) * .3); $('#lr', m).setAttribute('r', 4 + sz / 100 * 12); $('#lr', m).setAttribute('cy', 55 - sp * .3); $('#lw', m).textContent = Math.round(w); api.touch(); };
-  $('#sa', m).oninput = e => { sp = +e.target.value; s1 = true; upd(); }; $('#sb', m).oninput = e => { sz = +e.target.value; s2 = true; upd(); };
-  return { done: () => s1 && s2, msg: () => 'Move both sliders: speed and size.' };
-};
-
-/* 8 · satellite anatomy: tap each part */
-PRE.hot = (p, m, api) => {
-  const parts = [['Solar panels', 'Turn sunlight into electricity.'], ['Dish', 'Sends and receives radio messages.'], ['Thruster', 'Fires a small push to adjust the path.']], seen = new Set();
-  m.innerHTML = `<div class="pre">${hd('Tap each part of the satellite to inspect it.')}<div class="xs row"><svg viewBox="0 0 220 130"><g data-i="0" class="part"><rect x="6" y="48" width="64" height="34" rx="3" fill="#2a5cc4"/><rect x="150" y="48" width="64" height="34" rx="3" fill="#2a5cc4"/><path d="M22 48v34M38 48v34M54 48v34M166 48v34M182 48v34M198 48v34" stroke="#9cc3ff" stroke-width="1"/></g><rect x="72" y="42" width="76" height="46" rx="6" fill="#c9ced8"/><g data-i="1" class="part"><path d="M110 42v-14" stroke="#e8c97a" stroke-width="3"/><path d="M92 18q18 -14 36 0q-18 10 -36 0z" fill="#e8c97a"/></g><g data-i="2" class="part"><path d="M98 88l-6 22h36l-6-22z" fill="#7a8394"/><circle cx="110" cy="116" r="4" fill="#ff9d1a"/></g></svg><div class="x-side"><div class="x-info" id="inf">Tap a part.</div><div class="x-cap">Inspected: <b id="ic">0</b> / 3</div></div></div></div>`;
-  $$('.part', m).forEach(g2 => g2.onclick = () => { const i = +g2.dataset.i; seen.add(i); g2.classList.add('seen'); $('#inf', m).innerHTML = `<b>${parts[i][0]}</b><br>${parts[i][1]}`; $('#ic', m).textContent = seen.size; api.touch(); api.sfx('click'); });
-  return { done: () => seen.size === 3, msg: () => 'Tap all three parts of the satellite.' };
-};
-
-/* 9 · aim the dish at the ground station */
-PRE.aim = (p, m, api) => {
-  let ok = false; const target = 28;
-  m.innerHTML = `<div class="pre">${hd('Turn the dish until the signal bars are full.')}<div class="xs row"><svg viewBox="0 0 220 140"><path d="M0 130 Q110 96 220 130V140H0Z" fill="#1a5fb4"/><g transform="translate(${110 + target * 1.4} 112)"><path d="M0 0v-12" stroke="#fff" stroke-width="2"/><circle cy="-14" r="3" fill="#ff5d6c"/></g><g transform="translate(110 40)"><rect x="-20" y="-8" width="40" height="16" rx="3" fill="#c9ced8"/><g id="ds"><path d="M-12 8q12 18 24 0z" fill="#e8c97a"/><line x1="0" y1="14" x2="0" y2="64" stroke="#6fe7ff" stroke-dasharray="4 4" opacity=".6"/></g></g></svg><div class="x-side"><div class="x-sig"><i></i><i></i><i></i><i></i><i></i></div><div class="x-out" id="sg">No signal</div></div></div><input type="range" min="-60" max="60" value="-40" class="x-range"></div>`;
-  const inp = $('input', m), bars = $$('.x-sig i', m), ds = $('#ds', m);
-  const upd = () => { const a = +inp.value, q = Math.max(0, 1 - Math.abs(a - target) / 45), n = Math.round(q * 5); bars.forEach((b, i) => b.classList.toggle('on', i < n)); ds.setAttribute('transform', `rotate(${-a * .75} 0 8)`); $('#sg', m).textContent = n >= 5 ? 'Link locked!' : n ? 'Weak signal' : 'No signal'; if (n >= 5) ok = true; };
-  inp.oninput = () => { upd(); api.touch(); }; upd();
-  return { done: () => ok, msg: () => 'Turn the dish until all five bars light up.' };
-};
-
-/* 10 · diagnose the drifting satellite */
-PRE.diag = (p, m, api) => {
-  const tests = [['Test comms', 'Link OK · ping 38 ms'], ['Test power', 'Battery 98 % · panels OK'], ['Test thrusters', 'FAULT · valve stuck, no burn']], seen = new Set(), lines = [];
-  m.innerHTML = `<div class="pre">${hd('The satellite is drifting. Run all three system tests.')}<div class="xs row"><svg viewBox="0 0 170 120"><ellipse cx="85" cy="60" rx="70" ry="38" class="x-path"/><circle id="dr" r="6" fill="#e8c97a"/></svg><div class="x-side">${tests.map(t => xb(t[0])).join('')}<pre class="x-log" id="lg">&gt; awaiting tests…</pre></div></div></div>`;
-  const dr = $('#dr', m); loop(m, t => { const a = t * .9, k = Math.min(1, Math.max(0, (t - 1.5) / 6)); dr.setAttribute('cx', 85 + (70 + k * 12) * Math.cos(a) * (1 - k * .15)); dr.setAttribute('cy', 60 + (38 + k * 26) * Math.sin(a)); });
-  $$('.x-btn', m).forEach((b, i) => b.onclick = () => { if (!seen.has(i)) lines.push('> ' + tests[i][0].replace('Test ', '') + ': ' + tests[i][1]); seen.add(i); api.touch(); api.sfx('click'); $('#lg', m).textContent = lines.join('\n'); b.classList.add('on'); });
-  return { done: () => seen.size === 3, msg: () => 'Run all three tests first.' };
-};
-
-/* 11 · lift-off: thrust against weight */
-PRE.liftoff = (p, m, api) => {
-  let lifted = false; const W = 60;
-  m.innerHTML = `<div class="pre">${hd('Raise the engine thrust until the rocket leaves the pad.')}<div class="xs row"><svg viewBox="0 0 130 150"><rect y="132" width="130" height="18" fill="#4a5568"/><g id="rk"><path d="M65 30c10 14 12 40 8 62H57c-4-22-2-48 8-62z" fill="#f2f4f8"/><circle cx="65" cy="58" r="6" fill="#6fc4ff"/><path d="M57 82l-12 20 12-8zM73 82l12 20-12-8z" fill="#ff5d6c"/><path id="fl" d="M60 94q5 0 10 0z" fill="#ff9d1a"/><line id="dn" x1="65" y1="94" x2="65" y2="${94 + W * .35}" stroke="#ff5d6c" stroke-width="4"/></g></svg><div class="x-side"><div class="x-out">Thrust <b id="th">0</b> · Weight <b>${W}</b></div><div class="x-out" id="lf">On the pad</div></div></div><input type="range" min="0" max="100" value="0" class="x-range"></div>`;
-  const inp = $('input', m), rk = $('#rk', m);
-  inp.oninput = () => { const t = +inp.value, net = t - W, y = net > 0 ? -net * 1.4 : 0; rk.setAttribute('transform', `translate(0 ${y})`); $('#fl', m).setAttribute('d', `M60 94q5 ${t * .5} 10 0z`); $('#th', m).textContent = t; $('#lf', m).textContent = net > 0 ? 'Lift-off!' : 'On the pad'; if (net > 8) lifted = true; api.touch(); };
-  return { done: () => lifted, msg: () => 'Slide the thrust up until the rocket lifts off.' };
-};
-
-/* 12 · heat shield: raise the heat and see what survives */
-PRE.shield = (p, m, api) => {
-  let max = 0; const tiles = [['Plastic', 180, '#9fe0a0', 'melts'], ['Glass', 600, '#bfe8ff', 'cracks'], ['Ceramic', 2000, '#e9e1d2', 'holds']];
-  m.innerHTML = `<div class="pre">${hd('Raise the re-entry heat. Watch each tile.')}<div class="xs row3">${tiles.map((t, i) => `<div class="tile" data-i="${i}"><div class="tl" style="background:${t[2]}"></div><b>${t[0]}</b><em>OK</em></div>`).join('')}</div><input type="range" min="0" max="1600" value="0" class="x-range"><div class="x-cap">Re-entry heat: <b id="ht">0</b> °C</div></div>`;
-  $('input', m).oninput = e => { const h = +e.target.value; max = Math.max(max, h); $('#ht', m).textContent = h; $$('.tile', m).forEach((el, i) => { const dead = h >= tiles[i][1]; el.classList.toggle('dead', dead); el.classList.toggle('hot', h > tiles[i][1] * .6); $('em', el).textContent = dead ? tiles[i][3].toUpperCase() : 'OK'; }); api.touch(); };
-  return { done: () => max >= 1500, msg: () => 'Slide the heat all the way up.' };
-};
-
-/* 13 · solid vs liquid rockets */
-PRE.fuel = (p, m, api) => {
-  let solid = false, liq = false, sf = 100, burning = false, lv = 0, lf = 100, last = 0;
-  m.innerHTML = `<div class="pre">${hd('Fly both rockets. Try to slow or stop each one.')}<div class="xs row2"><div class="fcard"><b>Solid rocket</b><div class="x-bar"><i id="fs" style="width:100%"></i></div>${xb('Ignite', 'ign')}<em id="so">Ready</em></div><div class="fcard"><b>Liquid rocket</b><div class="x-bar"><i id="fl2" style="width:100%"></i></div><input type="range" min="0" max="100" value="0" class="x-range"><button class="x-btn stop">Stop engine</button><em id="lo">Engine off</em></div></div></div>`;
-  $('.ign', m).onclick = () => { if (burning) { api.sfx('bad'); $('#so', m).textContent = 'No off switch! It burns until empty.'; return; } burning = true; solid = true; api.touch(); api.sfx('launch'); $('#so', m).textContent = 'Burning at full power…'; };
-  $('input', m).oninput = e => { lv = +e.target.value; liq = true; api.touch(); $('#lo', m).textContent = lv ? `Throttle ${lv} %` : 'Engine off'; };
-  $('.stop', m).onclick = () => { lv = 0; $('input', m).value = 0; liq = true; api.touch(); api.sfx('click'); $('#lo', m).textContent = 'Engine stopped. Fuel saved!'; };
-  loop(m, t => { const dt = Math.min(.05, t - last); last = t; if (burning && sf > 0) { sf = Math.max(0, sf - dt * 14); $('#fs', m).style.width = sf + '%'; } if (lv && lf > 0) { lf = Math.max(0, lf - dt * lv * .14); $('#fl2', m).style.width = lf + '%'; } });
-  return { done: () => solid && liq, msg: () => 'Try both rockets: ignite the solid one and play with the liquid throttle.' };
-};
-
-/* 14 · who does what on a mission */
-PRE.crew = (p, m, api) => {
-  const jobs = ['Steer the spacecraft', 'Weld the rocket together', 'Check life-support dials', 'Fire the docking thrusters'], st = jobs.map(() => 0);
-  m.innerHTML = `<div class="pre">${hd('Tap each job to send it to the Crew in space, or the Ground factory.')}<div class="xs row3 crew"><div class="cc"><b>To sort</b><div id="c0"></div></div><div class="cc"><b>Crew in space</b><div id="c1"></div></div><div class="cc"><b>Ground factory</b><div id="c2"></div></div></div></div>`;
-  const draw = () => { [0, 1, 2].forEach(c => { $('#c' + c, m).innerHTML = ''; }); jobs.forEach((j, i) => { const b = mk('button', 'chip', esc(j)); b.onclick = () => { st[i] = (st[i] + 1) % 3; api.touch(); api.sfx('click'); draw(); }; $('#c' + st[i], m).appendChild(b); }); };
-  draw();
-  return { done: () => st.every(s => s > 0), msg: () => 'Send every job to the crew or the ground factory first.' };
-};
-
-/* 15 · Mars design budget */
-PRE.budget = (p, m, api) => {
-  const rows = ['Fuel efficiency', 'Heat shielding', 'Astronaut seats', 'Lightweight materials'], v = [0, 0, 0, 0], N = 8;
-  m.innerHTML = `<div class="pre">${hd('Spend all ' + N + ' design credits on the Mars rocket.')}<div class="xs bud">${rows.map(r => `<div class="br"><span>${r}</span><button class="mn">−</button><b>0</b><button class="pl">+</button><div class="x-bar"><i></i></div></div>`).join('')}<div class="x-cap">Credits left: <b id="cl">${N}</b></div></div></div>`;
-  const draw = () => { const left = N - v.reduce((a, b) => a + b, 0); $('#cl', m).textContent = left; $$('.br', m).forEach((r, i) => { $('b', r).textContent = v[i]; $('i', r).style.width = v[i] / N * 100 + '%'; }); return left; };
-  $$('.br', m).forEach((r, i) => { $('.pl', r).onclick = () => { if (draw() > 0) { v[i]++; draw(); api.sfx('click'); api.touch(); } }; $('.mn', r).onclick = () => { if (v[i] > 0) { v[i]--; draw(); api.sfx('click'); api.touch(); } }; });
-  return { done: () => draw() === 0, msg: () => 'Spend every credit first.' };
+/* ================= static reference picture (no simulation, nothing to give the answer away) ================= */
+PRE.ref = (p, m, api) => {
+  m.innerHTML = `<figure class="refimg"><img src="Assets/images/${p.img}" alt="${esc(p.cap)}"><figcaption>${esc(p.cap)}</figcaption></figure>`;
+  return { done: () => true, msg: () => '' };
 };
 
 
@@ -545,21 +396,21 @@ const VER = {
   cheer: ['Woo-hoo!', 'Out of this world!', 'Star-tastic!', 'Bleep-bleep hooray!', 'You rock, Captain!'],
   text: { reviewTitle: 'Already done!', reviewAns: 'You picked:', first: 'Answer recorded.', second: 'Answer recorded.', later: 'Answer recorded.', saved: 'Answer saved. On to the next question!', finish: 'Finish Tour', confirm: 'Start the whole tour again? Your answers, stars and badges will be cleared and Captain Comet goes back to the launch pad.' },
   plans: [
-    { mode: 'dial', cfg: { skin: 'compass' }, cta: 'Report!', task: 'Launch the planet, then turn the dial to the shape of its path.', hint: 'Press Launch and watch the trail the planet draws. Then pick the shape.' },
-    { mode: 'dock', cfg: { slots: ['Orbit force'], skin: 'launchpad' }, cta: 'Lock It In!', task: 'Switch the Sun\'s pull off and on, then load the force that holds the planet onto the pad.', hint: 'What happens to the planet when the pull is OFF? Drag the force to the pad.' },
-    { mode: 'select', cfg: pod('planets/star.webp', 'Race control'), cta: 'Beam It!', task: 'Run the planet race, then beam up why the inner planet wins.', hint: 'Count the laps. What is different about the Sun\'s pull near the inner planet?' },
-    { mode: 'choice', cfg: { skin: 'cards', tags: ['★', '★', '★'] }, cta: 'Predict!', task: 'Drag Earth away from the Sun and watch the thermometer. What would happen?', hint: 'Slide Earth right out and read the temperature. Then pick the result.' },
-    { mode: 'select', cfg: pod('planets/moon.webp', 'Moon base'), cta: 'Report!', task: 'Drop asteroids on the Moon, then pick what made the craters.', hint: 'Look at the ground after each hit. What made those holes?' },
-    { mode: 'choice', cfg: { skin: 'cards', tags: ['★', '★', '★'] }, cta: 'Choose!', task: 'Press the stamp into cotton, clay and paper, then choose the best model.', hint: 'Which slab keeps the shape and rim of a crater?' },
-    { mode: 'dial', cfg: { skin: 'compass' }, cta: 'Report!', task: 'Change the rock\'s speed and size, then turn the dial to why craters differ.', hint: 'Watch the crater width as you move each slider.' },
-    { mode: 'dock', cfg: { slots: ['Power system'], skin: 'gate' }, cta: 'Connect!', task: 'Inspect the satellite parts, then drop the power source on the connector.', hint: 'Which part did you learn turns sunlight into electricity?' },
-    { mode: 'select', cfg: pod('craft/probe.webp', 'Ground link'), cta: 'Send!', task: 'Aim the dish at the ground station, then pick the part that makes this link.', hint: 'Which component sends and receives radio messages?' },
-    { mode: 'dial', cfg: { skin: 'compass' }, cta: 'Report!', task: 'Run the three system tests, then turn the dial to the failed subsystem.', hint: 'Which test showed a FAULT in the log?' },
-    { mode: 'choice', cfg: { skin: 'cards', tags: ['★', '★', '★'] }, cta: 'Lift Off!', task: 'Raise the thrust until the rocket leaves the pad. Which force did that?', hint: 'The rocket lifted when one force beat its weight. Which one?' },
-    { mode: 'dock', cfg: { slots: ['Heat shield'], skin: 'launchpad' }, cta: 'Install!', task: 'Heat the tiles up, then load the best material onto the capsule.', hint: 'Which tile survived the hottest re-entry?' },
-    { mode: 'dock', cfg: { slots: ['Fuel choice'], skin: 'gate' }, cta: 'Evaluate!', task: 'Fly both rockets, then load the reason both fuels are used.', hint: 'Which rocket could you slow down and stop? Why does that matter?' },
-    { mode: 'choice', cfg: { skin: 'cards', tags: ['★', '★', '★'] }, cta: 'Assign!', task: 'Sort the mission jobs between crew and ground factory. What is the role of an astronaut?', hint: 'Which jobs need someone on board the spacecraft?' },
-    { mode: 'select', cfg: pod('planets/mars.webp', 'Mars rocket'), cta: 'Launch Design!', task: 'Spend your design credits, then beam up the factor to prioritise for Mars.', hint: 'Mars is a very long trip. What should the rocket do best?' }
+    { mode: 'dial', cfg: { skin: 'compass' }, cta: 'Report!', task: 'Study the picture, then turn the dial to your answer.', hint: 'Think about the path a planet follows around the Sun.' },
+    { mode: 'dock', cfg: { slots: ['Your answer'], skin: 'launchpad' }, cta: 'Lock It In!', task: 'Look at the picture, then load your answer onto the pad.', hint: 'Think about what holds a planet close to the Sun.' },
+    { mode: 'select', cfg: pod('planets/star.webp', 'Orbit control'), cta: 'Beam It!', task: 'Look at the picture, then beam up your answer.', hint: 'Think about how the Sun treats near and far planets.' },
+    { mode: 'choice', cfg: { skin: 'cards', tags: ['★', '★', '★'] }, cta: 'Predict!', task: 'Look at the picture, then choose what would happen.', hint: 'Think about how much sunlight reaches a planet that is farther away.' },
+    { mode: 'select', cfg: pod('planets/moon.webp', 'Moon base'), cta: 'Report!', task: 'Look at the Moon, then beam up what made its craters.', hint: 'Think about what could hit a world with no air.' },
+    { mode: 'choice', cfg: { skin: 'cards', tags: ['★', '★', '★'] }, cta: 'Choose!', task: 'Look at the picture, then choose the best model.', hint: 'Which material would keep the shape of a dent?' },
+    { mode: 'dial', cfg: { skin: 'compass' }, cta: 'Report!', task: 'Look at the craters, then turn the dial to your answer.', hint: 'Think about what makes a crater wider.' },
+    { mode: 'dock', cfg: { slots: ['Your answer'], skin: 'gate' }, cta: 'Connect!', task: 'Look at the satellite, then drop your answer on the connector.', hint: 'Think about what keeps a satellite running in the dark of space.' },
+    { mode: 'select', cfg: pod('planets/ufo.webp', 'Ground link'), cta: 'Send!', task: 'Look at the satellite, then beam up your answer.', hint: 'Think about how a satellite sends and receives messages.' },
+    { mode: 'dial', cfg: { skin: 'compass' }, cta: 'Report!', task: 'Look at the picture, then turn the dial to your answer.', hint: 'Think about what steers a satellite along its path.' },
+    { mode: 'choice', cfg: { skin: 'cards', tags: ['★', '★', '★'] }, cta: 'Lift Off!', task: 'Look at the rocket, then choose your answer.', hint: 'Think about the push that beats the weight of the rocket.' },
+    { mode: 'dock', cfg: { slots: ['Your answer'], skin: 'launchpad' }, cta: 'Install!', task: 'Look at the rocket, then load your answer onto the capsule.', hint: 'Think about what faces extreme heat when a rocket comes back.' },
+    { mode: 'dock', cfg: { slots: ['Your answer'], skin: 'gate' }, cta: 'Evaluate!', task: 'Look at the rocket, then load your answer.', hint: 'Think about which fuel gives you more say over the engine.' },
+    { mode: 'choice', cfg: { skin: 'cards', tags: ['★', '★', '★'] }, cta: 'Assign!', task: 'Look at the picture, then choose your answer.', hint: 'Think about who is on board while the mission is running.' },
+    { mode: 'select', cfg: pod('planets/mars.webp', 'Mars rocket'), cta: 'Launch Design!', task: 'Look at Mars, then beam up the factor to prioritise.', hint: 'Mars is a very long trip. What should the rocket do best?' }
   ]
 };
 /* mode 'dupe-dock' is just a dock whose pre-task (dupe) is defined by the content */
@@ -613,7 +464,7 @@ const UI = {
   },
   intro(go) {
     const o = g('ov'); o.className = 'ov';
-    o.innerHTML = `<div class="card-ov title"><div class="sparkle"></div><img class="hero" src="${IMG}Characters/guide-half.webp" alt=""><h1>Captain Comet's<br>Galaxy Tour</h1><p class="lead">Welcome back, Space Explorers!</p><p>Suit up and fly with Captain Comet! You have learnt about orbits, the Moon, satellites and rockets. Now zoom through <b>5 worlds</b> and finish <b>${TOTAL} stops</b> to show what you know.</p><p>Drag, tap, slide and try things out. If a try does not work, look again and retry!</p><button class="cta big" id="ovGo"><span class="lbl">Let's Go!</span><img src="Assets/icons/next.svg" alt=""></button></div>`;
+    o.innerHTML = `<div class="card-ov title"><div class="sparkle"></div><img class="hero" src="${IMG}Characters/guide-half.webp" alt=""><h1>Captain Comet's<br>Galaxy Tour</h1><p class="lead">Welcome back, Space Explorers!</p><p>Suit up and fly with Captain Comet! You have learnt about orbits, the Moon, satellites and rockets. Now zoom through <b>5 worlds</b> and finish <b>${TOTAL} stops</b> to show what you know.</p><p>Look at each picture, think it through and choose your answer. Every answer is saved as you go.</p><button class="cta big" id="ovGo"><span class="lbl">Let's Go!</span><img src="Assets/icons/next.svg" alt=""></button></div>`;
     g('ovGo').onclick = () => { sfx('launch'); o.className = 'ov hidden'; go(); };
   },
   msBrief(k, go) {
