@@ -13,6 +13,7 @@
   <div class="stars" aria-hidden="true"></div>
   <!-- realistic cockpit photo (large screens) + live drifting stars inside the two side windows -->
   <img id="cockpitImg" class="cockpit-img" src="Assets/images/cockpit.webp" alt="" aria-hidden="true">
+  <div id="shipFx" class="ship-fx" aria-hidden="true"><i class="fx amber" data-w="1" style="left:24.64%;top:75.85%;width:9.01%;aspect-ratio:1"></i><i class="fx amber" data-w="1" style="left:33.05%;top:75.85%;width:9.01%;aspect-ratio:1"></i><i class="fx amber" data-w="2" style="left:57.99%;top:75.85%;width:9.01%;aspect-ratio:1"></i><i class="fx amber" data-w="2" style="left:66.41%;top:75.85%;width:9.01%;aspect-ratio:1"></i><i class="fx cyan" data-w="3" style="left:12.32%;top:26.18%;width:4.21%;height:14.96%"></i><i class="fx cyan" data-w="3" style="left:83.23%;top:26.18%;width:4.21%;height:14.96%"></i><i class="fx amber" data-w="4" style="left:42.19%;top:78.53%;width:15.63%;height:11.75%"></i><i class="fx cyan" data-w="4" style="left:11.12%;top:82.26%;width:10.22%;height:9.62%"></i><i class="fx cyan" data-w="4" style="left:79.03%;top:82.26%;width:10.22%;height:9.62%"></i><i class="fx amber" data-w="5" style="left:44.29%;top:7.69%;width:11.42%;height:4.27%"></i><i class="fx cyan" data-w="5" style="left:27.94%;top:4.27%;width:11.42%;height:3.85%"></i><i class="fx cyan" data-w="5" style="left:60.70%;top:4.27%;width:11.42%;height:3.85%"></i><i class="fx amber" data-w="5" style="left:14.72%;top:13.68%;width:4.81%;height:3.21%"></i><i class="fx amber" data-w="5" style="left:80.53%;top:13.68%;width:4.81%;height:3.21%"></i></div>
   <canvas id="space" aria-hidden="true"></canvas>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="winclip" clipPathUnits="objectBoundingBox"><path d="M0 .185 L.074 .272 L.084 .595 L.056 .676 L0 .706 Z M1 .185 L.926 .272 L.916 .595 L.944 .676 L1 .706 Z"/></clipPath></defs></svg>
   <!-- fallback interior for small screens: metal hull with two side windows -->
@@ -28,6 +29,7 @@
   <!-- TOP BAR : name (left) | hint · progress · sound · restart · logo (right) -->
   <header class="topbar">
     <div class="pill"><img src="Assets/images/craft/rocket.webp" alt=""><b>Captain Comet's Galaxy Tour</b></div>
+    <div id="cells" class="cells" aria-label="Star cells: one lights up for every world you finish" title="Star cells"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="tools">
       <button id="bHint" class="rb on" title="Show / hide hint" aria-label="Hint"><img src="Assets/icons/hint.svg" alt=""></button>
       <button id="bZoom" class="rb" title="Zoom in on the question panel / zoom out" aria-label="Zoom" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6M7.5 10h5M10 7.5v5"/></svg></button>

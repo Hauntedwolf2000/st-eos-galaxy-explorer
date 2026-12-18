@@ -11,3 +11,8 @@
 @keyframes quake{0%{transform:translate(0,0) rotate(0)}10%{transform:translate(-5px,3px) rotate(-.2deg)}22%{transform:translate(6px,-4px) rotate(.22deg)}34%{transform:translate(-4px,-3px) rotate(-.15deg)}46%{transform:translate(4px,4px) rotate(.12deg)}60%{transform:translate(-2px,2px) rotate(-.08deg)}78%{transform:translate(1.5px,-1px) rotate(.04deg)}100%{transform:translate(0,0) rotate(0)}}
 @keyframes blink{50%{border-color:transparent}}
 @keyframes scanq{from{transform:translateY(-100%)}to{transform:translateY(340%)}}
+@keyframes pwr{50%{opacity:.4}}@keyframes pwrflash{0%{opacity:1;filter:brightness(3)}100%{opacity:.75}}
+@keyframes warpfx{0%{opacity:0;transform:scale(.8)}25%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
+@keyframes sjump{40%{transform:translateY(-50%) scale(1.5)}}
+@keyframes sweep{to{transform:rotate(360deg)}}
+@keyframes lock{0%{transform:scale(2.2);opacity:.3}}

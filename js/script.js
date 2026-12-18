@@ -376,6 +376,66 @@ PRE.ref = (p, m, api) => {
 };
 
 
+/* ================= COCKPIT ANSWER CONTROLS : you answer by operating the console ================= */
+const pick = (act, sel) => (act.items.find(i => i[0] === sel) || [])[1];
+const verdict = (act, sel, reset, node) => { if (sel === act.best) return { s: 'ok' }; return { s: 'wrong', msg: '', shake: [node], fix: reset }; };
+
+/* flip a lever up: one lever at a time, the others drop back */
+ANS.lever = (act, cfg, m, api) => {
+  let sel = null;
+  m.innerHTML = `<div class="lv-bank"></div>`;
+  const bank = $('.lv-bank', m);
+  const set = id => { sel = id; $$('.lv', bank).forEach(l => l.classList.toggle('up', l.dataset.id === id)); api.touch(); api.sfx('click'); };
+  act.items.forEach(it => {
+    const l = mk('div', 'lv', `<span class="lv-lamp"></span><div class="lv-slot"><i class="lv-knob"></i></div><b>${esc(it[1])}</b>`); l.dataset.id = it[0]; l.setAttribute('role', 'button'); l.tabIndex = 0;
+    let y0 = null; l.style.touchAction = 'none';
+    l.addEventListener('pointerdown', e => { y0 = e.clientY; });
+    l.addEventListener('pointermove', e => { if (y0 != null && y0 - e.clientY > 12) { y0 = null; set(it[0]); } });
+    l.addEventListener('pointerup', () => { y0 = null; });
+    l.onclick = () => set(it[0]); l.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); set(it[0]); } };
+    bank.appendChild(l);
+  });
+  return {
+    check() { if (!sel) return { s: 'incomplete', msg: 'Flip one lever first.' }; return verdict(act, sel, () => { sel = null; $$('.lv', bank).forEach(x => x.classList.remove('up')); }, $('.lv.up', bank)); },
+    summary: () => pick(act, sel)
+  };
+};
+
+/* press a backlit key: it latches and its lamp turns on */
+ANS.keys = (act, cfg, m, api) => {
+  let sel = null;
+  m.innerHTML = `<div class="kk-bank n${act.items.length}"></div>`;
+  const bank = $('.kk-bank', m);
+  act.items.forEach((it, i) => {
+    const k = mk('button', 'kk', `<i class="kk-led"></i><small>${String.fromCharCode(65 + i)}</small><span>${esc(it[1])}</span>`); k.dataset.id = it[0];
+    k.onclick = () => { sel = it[0]; $$('.kk', bank).forEach(x => x.classList.toggle('on', x === k)); api.touch(); api.sfx('click'); };
+    bank.appendChild(k);
+  });
+  return {
+    check() { if (!sel) return { s: 'incomplete', msg: 'Press one key first.' }; return verdict(act, sel, () => { sel = null; $$('.kk', bank).forEach(x => x.classList.remove('on')); }, $('.kk.on', bank)); },
+    summary: () => pick(act, sel)
+  };
+};
+
+/* radar scope: slide the crosshair over a contact and lock on */
+ANS.reticle = (act, cfg, m, api) => {
+  let sel = null;
+  const POS = [[25, 30], [74, 38], [38, 76], [76, 76]];
+  m.innerHTML = `<div class="rt"><i class="rt-sweep"></i><i class="rt-h"></i><i class="rt-v"></i><div class="rt-hud">NO LOCK</div></div>`;
+  const rt = $('.rt', m), hh = $('.rt-h', m), vv = $('.rt-v', m), hud = $('.rt-hud', m);
+  rt.addEventListener('pointermove', e => { const r = rt.getBoundingClientRect(); hh.style.top = (e.clientY - r.top) + 'px'; vv.style.left = (e.clientX - r.left) + 'px'; });
+  act.items.forEach((it, i) => {
+    const t = mk('button', 'rt-t', `<i></i><span>${esc(it[1])}</span>`); t.dataset.id = it[0]; t.style.left = POS[i % 4][0] + '%'; t.style.top = POS[i % 4][1] + '%';
+    t.onclick = () => { sel = it[0]; $$('.rt-t', rt).forEach(x => x.classList.toggle('on', x === t)); hud.textContent = 'LOCKED'; hud.classList.add('lock'); api.touch(); api.sfx('click'); };
+    rt.appendChild(t);
+  });
+  return {
+    check() { if (!sel) return { s: 'incomplete', msg: 'Lock onto one contact first.' }; return verdict(act, sel, () => { sel = null; $$('.rt-t', rt).forEach(x => x.classList.remove('on')); hud.textContent = 'NO LOCK'; hud.classList.remove('lock'); }, $('.rt-t.on', rt)); },
+    summary: () => pick(act, sel)
+  };
+};
+
+
 /* ============================================================
    BUILD B · Captain Comet's Galaxy Tour  (playful star-map explorer)
    ============================================================ */
@@ -397,26 +457,29 @@ const VER = {
   text: { reviewTitle: 'Already done!', reviewAns: 'You picked:', first: 'Answer recorded.', second: 'Answer recorded.', later: 'Answer recorded.', saved: 'Answer saved. On to the next question!', finish: 'Finish Tour', confirm: 'Start the whole tour again? Your answers, stars and badges will be cleared and Captain Comet goes back to the launch pad.' },
   plans: [
     { mode: 'dial', cfg: { skin: 'compass' }, cta: 'Report!', task: 'Study the picture, then turn the dial to your answer.', hint: 'Think about the path a planet follows around the Sun.' },
-    { mode: 'dock', cfg: { slots: ['Your answer'], skin: 'launchpad' }, cta: 'Lock It In!', task: 'Look at the picture, then load your answer onto the pad.', hint: 'Think about what holds a planet close to the Sun.' },
-    { mode: 'select', cfg: pod('planets/star.webp', 'Orbit control'), cta: 'Beam It!', task: 'Look at the picture, then beam up your answer.', hint: 'Think about how the Sun treats near and far planets.' },
-    { mode: 'choice', cfg: { skin: 'cards', tags: ['★', '★', '★'] }, cta: 'Predict!', task: 'Look at the picture, then choose what would happen.', hint: 'Think about how much sunlight reaches a planet that is farther away.' },
-    { mode: 'select', cfg: pod('planets/moon.webp', 'Moon base'), cta: 'Report!', task: 'Look at the Moon, then beam up what made its craters.', hint: 'Think about what could hit a world with no air.' },
-    { mode: 'choice', cfg: { skin: 'cards', tags: ['★', '★', '★'] }, cta: 'Choose!', task: 'Look at the picture, then choose the best model.', hint: 'Which material would keep the shape of a dent?' },
+    { mode: 'lever', cfg: {}, cta: 'Lock It In!', task: 'Look at the picture, then flip the lever for your answer.', hint: 'Think about what holds a planet close to the Sun.' },
+    { mode: 'reticle', cfg: {}, cta: 'Fire!', task: 'Look at the picture, then lock the crosshair onto your answer.', hint: 'Think about how the Sun treats near and far planets.' },
+    { mode: 'keys', cfg: {}, cta: 'Predict!', task: 'Look at the picture, then press the key for what would happen.', hint: 'Think about how much sunlight reaches a planet that is farther away.' },
+    { mode: 'reticle', cfg: {}, cta: 'Fire!', task: 'Look at the Moon, then lock onto what made its craters.', hint: 'Think about what could hit a world with no air.' },
+    { mode: 'lever', cfg: {}, cta: 'Choose!', task: 'Look at the picture, then flip the lever for the best model.', hint: 'Which material would keep the shape of a dent?' },
     { mode: 'dial', cfg: { skin: 'compass' }, cta: 'Report!', task: 'Look at the craters, then turn the dial to your answer.', hint: 'Think about what makes a crater wider.' },
-    { mode: 'dock', cfg: { slots: ['Your answer'], skin: 'gate' }, cta: 'Connect!', task: 'Look at the satellite, then drop your answer on the connector.', hint: 'Think about what keeps a satellite running in the dark of space.' },
-    { mode: 'select', cfg: pod('planets/ufo.webp', 'Ground link'), cta: 'Send!', task: 'Look at the satellite, then beam up your answer.', hint: 'Think about how a satellite sends and receives messages.' },
-    { mode: 'dial', cfg: { skin: 'compass' }, cta: 'Report!', task: 'Look at the picture, then turn the dial to your answer.', hint: 'Think about what steers a satellite along its path.' },
-    { mode: 'choice', cfg: { skin: 'cards', tags: ['★', '★', '★'] }, cta: 'Lift Off!', task: 'Look at the rocket, then choose your answer.', hint: 'Think about the push that beats the weight of the rocket.' },
+    { mode: 'keys', cfg: {}, cta: 'Connect!', task: 'Look at the satellite, then press your answer key.', hint: 'Think about what keeps a satellite running in the dark of space.' },
+    { mode: 'reticle', cfg: {}, cta: 'Send!', task: 'Look at the satellite, then lock onto your answer.', hint: 'Think about how a satellite sends and receives messages.' },
+    { mode: 'lever', cfg: {}, cta: 'Report!', task: 'Look at the picture, then flip the lever for your answer.', hint: 'Think about what steers a satellite along its path.' },
+    { mode: 'keys', cfg: {}, cta: 'Lift Off!', task: 'Look at the rocket, then press your answer key.', hint: 'Think about the push that beats the weight of the rocket.' },
     { mode: 'dock', cfg: { slots: ['Your answer'], skin: 'launchpad' }, cta: 'Install!', task: 'Look at the rocket, then load your answer onto the capsule.', hint: 'Think about what faces extreme heat when a rocket comes back.' },
-    { mode: 'dock', cfg: { slots: ['Your answer'], skin: 'gate' }, cta: 'Evaluate!', task: 'Look at the rocket, then load your answer.', hint: 'Think about which fuel gives you more say over the engine.' },
-    { mode: 'choice', cfg: { skin: 'cards', tags: ['★', '★', '★'] }, cta: 'Assign!', task: 'Look at the picture, then choose your answer.', hint: 'Think about who is on board while the mission is running.' },
-    { mode: 'select', cfg: pod('planets/mars.webp', 'Mars rocket'), cta: 'Launch Design!', task: 'Look at Mars, then beam up the factor to prioritise.', hint: 'Mars is a very long trip. What should the rocket do best?' }
+    { mode: 'keys', cfg: {}, cta: 'Evaluate!', task: 'Look at the rocket, then press your answer key.', hint: 'Think about which fuel gives you more say over the engine.' },
+    { mode: 'lever', cfg: {}, cta: 'Assign!', task: 'Look at the picture, then flip the lever for your answer.', hint: 'Think about who is on board while the mission is running.' },
+    { mode: 'keys', cfg: {}, cta: 'Launch Design!', task: 'Look at Mars, then press the key for the factor to prioritise.', hint: 'Mars is a very long trip. What should the rocket do best?' }
   ]
 };
 /* mode 'dupe-dock' is just a dock whose pre-task (dupe) is defined by the content */
 VER.plans.forEach(p => { if (p.mode === 'dupe-dock') p.mode = 'dock'; });
 
 let tween = null, typer = null;
+const setTx = t => { const r = document.querySelector('.ribbon'); if (r) r.dataset.tx = t; };
+const COPY = ['Copy that, Captain.', 'Answer logged. Stand by.', 'Roger. Course locked in.', 'Transmission received.', 'Logged. On to the next stop.'];
+window.cometSays = () => setTx('\u25CF  CAPTAIN COMET  \u00B7  ' + COPY[(S.view || 0) % COPY.length].toUpperCase());
 /* the ship computer types each question out on the console display */
 function typeQ(text) {
   clearInterval(typer); const q = g('qText'); q.setAttribute('aria-label', text);
@@ -453,13 +516,17 @@ const UI = {
     const to = p.pct / 100; UI.target = to; cancelAnimationFrame(tween); const from = UI.at, t0 = performance.now();
     const step = t => { const k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3); UI.at = from + (to - from) * e; UI.place(UI.at); if (k < 1) tween = requestAnimationFrame(step); }; tween = requestAnimationFrame(step);
     $$('.wnode', g('trail')).forEach((n, k) => n.classList.toggle('done', p.ms[k].d === p.ms[k].c));
+    const worlds = p.ms.filter(m => m.d === m.c).length;
+    document.documentElement.style.setProperty('--pw', worlds);
+    $$('#cells i').forEach((s, k) => s.classList.toggle('on', k < worlds));
+    $$('#shipFx .fx').forEach(e => { const on = +e.dataset.w <= worlds; if (on && !e.classList.contains('on')) { e.classList.add('flash'); setTimeout(() => e.classList.remove('flash'), 1600); } e.classList.toggle('on', on); });
     g('pbFill').style.width = p.pct + '%'; g('pbShip').style.left = p.pct + '%'; g('pbTxt').textContent = p.pct + '%'; g('mStars').textContent = p.pts % 1 ? p.pts.toFixed(1) : p.pts;
     g('mTxt').textContent = `${p.done} of ${TOTAL} stops · ${p.ms.filter(m => m.d === m.c).length} of 5 worlds`;
     g('bBack').style.visibility = S.view > 0 ? 'visible' : 'hidden';
   },
   setAct(act, plan, i) {
     const m = B_MS[act.ms], idx = i - MS_COUNTS.slice(0, act.ms).reduce((a, b) => a + b, 0);
-    typeQ(act.q); g('task').textContent = plan.task; g('rPlanet').src = `${IMG}planets/${m.planet}.webp`;
+    setTx('\u25CF  INCOMING TRANSMISSION  \u00B7  SECURE LINK'); typeQ(act.q); g('task').textContent = plan.task; g('rPlanet').src = `${IMG}planets/${m.planet}.webp`;
     g('screen').dataset.skin = plan.cfg && plan.cfg.skin || '';
   },
   intro(go) {
@@ -575,7 +642,7 @@ function onGo() {
   if (typeof ASSESS !== 'undefined' && ASSESS) { /* assessment: one answer per question, saved whether right or wrong, then move on; nothing is marked on screen */
     S.solved = true; const bad = r.s === 'wrong';
     S.res[S.view] = { pts: bad ? 0 : 1, attempts: bad ? 1 : 0, summary: S.eng.summary() };
-    g('app').classList.add('locked'); sfx('click'); quake(); window.spaceBoost && window.spaceBoost();
+    g('app').classList.add('locked'); sfx('click'); quake(); window.spaceBoost && window.spaceBoost(); window.warp && window.warp(); window.cometSays && window.cometSays();
     say(VER.text.saved, 'note'); setGo(S.view === TOTAL - 1 ? VER.text.finish : 'Next', 'next'); showHint(false); paint(); return;
   }
   if (r.s === 'wrong') {
@@ -689,6 +756,7 @@ paint(); begin();
 
   let boost = 0, last = performance.now();
   window.spaceBoost = () => { boost = 1; };
+  window.warp = () => { boost = 3.2; const a = document.getElementById('app'); a.classList.remove('warp'); void a.offsetWidth; a.classList.add('warp'); setTimeout(() => a.classList.remove('warp'), 1500); const sh = document.getElementById('pbShip'); if (sh) { sh.classList.remove('jump'); void sh.offsetWidth; sh.classList.add('jump'); } };
   const size = () => { const w = cv.offsetWidth || innerWidth, h = cv.offsetHeight || innerHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
   addEventListener('resize', size); window.spaceResize = size; size();
   function frame(t) {

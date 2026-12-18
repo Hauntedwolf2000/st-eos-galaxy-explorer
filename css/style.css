@@ -631,3 +631,48 @@ body.cockpit .holo{padding:4px 8px!important}body.cockpit .ribbon{margin-left:0;
 .refimg figcaption{font:700 12px/1.2 Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#8fd6ff;text-align:center}
 body.cockpit .refimg img{height:clamp(150px,36vh,320px)}body.cockpit .refimg figcaption{font-size:15px}
 body.cockpit .fit-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+
+/* v14: cockpit controls, star cells, ship power-up, warp jump */
+.ribbon::before{content:attr(data-tx)!important}
+.cells{display:flex;gap:5px;align-items:center;padding:4px 9px;border-radius:99px;background:#050b1acc;border:1px solid #2aa8ff55;margin-left:auto;margin-right:10px}
+.cells i{width:15px;height:15px;background:#26344f;clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,38% 36%);transition:.5s}
+.cells i.on{background:#ffd23f;filter:drop-shadow(0 0 5px #ffd23f);transform:scale(1.25)}
+.topbar{position:relative}
+.ship-fx{display:none}
+body.cockpit .ship-fx{display:block;position:absolute;z-index:0;left:var(--ix);top:var(--iy);width:var(--iw);height:var(--ih);pointer-events:none}
+.ship-fx .fx{position:absolute;border-radius:50%;opacity:0;transition:opacity .8s}
+.ship-fx .fx.amber{background:radial-gradient(circle,#ffb347aa,#ff7a0000 70%)}.ship-fx .fx.cyan{background:radial-gradient(circle,#4fd8ffaa,#00a0ff00 70%);border-radius:10px}
+.ship-fx .fx.on{opacity:.75;animation:pwr 3s ease-in-out infinite}.ship-fx .fx.flash{animation:pwrflash 1.5s ease-out}
+/* warp: stars streak, the panel lurches and the ship jumps */
+#app.warp #space{filter:blur(.6px) brightness(1.8)}
+#app.warp::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:radial-gradient(circle at 50% 50%,transparent 30%,#6fc8ff55 100%);animation:warpfx 1.4s ease-out forwards}
+#pbShip.jump{animation:sjump .9s ease-out}/* lever bank */
+.lv-bank{display:flex;gap:clamp(10px,2vw,26px);justify-content:center;align-items:flex-end;height:100%}
+.lv{flex:1 1 0;min-width:0;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;text-align:center;color:#cfe6ff;outline:none}
+.lv b{font:700 14px/1.2 system-ui,sans-serif}.lv-lamp{width:14px;height:14px;border-radius:50%;background:#3a2020;box-shadow:inset 0 0 4px #000}
+.lv.up .lv-lamp{background:#52ff9f;box-shadow:0 0 12px #52ff9f}
+.lv-slot{position:relative;width:34px;height:118px;border-radius:17px;background:linear-gradient(#05080f,#1b2740);border:2px solid #5a7db5;box-shadow:inset 0 0 10px #000}
+.lv-knob{position:absolute;left:50%;bottom:6px;width:46px;height:46px;margin-left:-23px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a7a,#c0261b 70%);border:2px solid #fff3;box-shadow:0 6px 10px #000a;transition:bottom .25s cubic-bezier(.3,1.6,.5,1)}
+.lv.up .lv-knob{bottom:calc(100% - 52px);background:radial-gradient(circle at 35% 30%,#9dffc8,#1b9a5c 70%)}
+.lv:focus-visible .lv-slot{outline:2px solid #ffd23f}
+/* backlit keys */
+.kk-bank{display:grid;grid-template-columns:1fr 1fr;gap:12px}.kk-bank.n3{grid-template-columns:1fr 1fr}
+.kk{position:relative;display:flex;align-items:center;gap:10px;padding:14px 14px 14px 12px;border-radius:10px;background:linear-gradient(#26324d,#101829);border:2px solid #5a7db5;border-bottom-width:6px;color:#e6f2ff;font:700 15px/1.2 system-ui,sans-serif;text-align:left;cursor:pointer;transition:transform .08s,border-bottom-width .08s}
+.kk small{flex:none;width:24px;height:24px;display:grid;place-items:center;border-radius:6px;background:#050b1a;color:#8fd6ff;font:700 12px Consolas,monospace}
+.kk-led{position:absolute;top:7px;right:8px;width:9px;height:9px;border-radius:50%;background:#3a2020}
+.kk.on{transform:translateY(3px);border-bottom-width:3px;background:linear-gradient(#1d5a8e,#0e3158);border-color:#6fd0ff;box-shadow:0 0 18px #2aa8ff88}
+.kk.on .kk-led{background:#52ff9f;box-shadow:0 0 10px #52ff9f}
+/* radar */
+.rt{position:relative;width:100%;height:clamp(170px,34vh,300px);border-radius:12px;overflow:hidden;cursor:crosshair;background:radial-gradient(circle at 50% 50%,#0a3b2a,#04130e 75%);border:2px solid #2f8f66;box-shadow:inset 0 0 30px #000}
+.rt::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 50% 50%,transparent 0 38px,#52ff9f22 39px 40px)}
+.rt-sweep{position:absolute;left:50%;top:50%;width:150%;height:150%;margin:-75% 0 0 -75%;background:conic-gradient(from 0deg,#52ff9f00 0 300deg,#52ff9f55 360deg);animation:sweep 3.2s linear infinite;pointer-events:none}.rt-h,.rt-v{position:absolute;background:#52ff9f66;pointer-events:none}.rt-h{left:0;right:0;height:1px;top:50%}.rt-v{top:0;bottom:0;width:1px;left:50%}
+.rt-hud{position:absolute;right:10px;top:8px;font:700 12px Consolas,monospace;color:#ff9a7a;letter-spacing:.14em}.rt-hud.lock{color:#52ff9f}
+.rt-t{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:#d8ffe9;font:700 14px/1.15 system-ui,sans-serif;max-width:40%;cursor:pointer}
+.rt-t i{width:22px;height:22px;border-radius:50%;border:2px solid #52ff9f;box-shadow:0 0 8px #52ff9f;background:#52ff9f33}
+.rt-t span{background:#04130ecc;padding:2px 6px;border-radius:6px}
+.rt-t.on i{width:34px;height:34px;background:#52ff9f;animation:lock .6s ease-out}.rt-t.on span{color:#04130e;background:#52ff9f}@media (max-width:640px){.cells{display:none}}
+body:not(.cockpit) .rt{height:128px}
+body:not(.cockpit) .lv-slot{height:92px}body:not(.cockpit) .lv-knob{width:38px;height:38px;margin-left:-19px}body:not(.cockpit) .lv.up .lv-knob{bottom:calc(100% - 44px)}
+body:not(.cockpit) .kk{padding:10px}
+body:not(.cockpit) .rt{height:170px}body:not(.cockpit) .rt-t{font-size:12px;max-width:46%}body:not(.cockpit) .rt-t i{width:16px;height:16px}
+body:not(.cockpit) .kk-bank{grid-template-columns:1fr;gap:6px}body:not(.cockpit) .kk{padding:8px 10px;font-size:14px}
