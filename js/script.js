@@ -772,3 +772,69 @@ paint(); begin();
   requestAnimationFrame(frame);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !still) { last = performance.now(); requestAnimationFrame(frame); } });
 })();
+
+
+/* ================= BEHAVIOUR BADGES : earned by how you play, never by being right ================= */
+const BADGES = [
+  { id: 'quick', name: 'Quick Draw', icon: '\u26A1', need: 3, desc: 'Answer 3 questions in under 10 seconds each' },
+  { id: 'steady', name: 'Steady Hand', icon: '\uD83C\uDFAF', need: 2, desc: 'Change your mind before submitting, twice' },
+  { id: 'think', name: 'Deep Thinker', icon: '\uD83E\uDDE0', need: 3, desc: 'Take your time (20 seconds or more) on 3 questions' },
+  { id: 'explorer', name: 'Explorer', icon: '\uD83E\uDDED', need: 2, desc: 'Open both the hint and the galaxy map' }
+];
+const BD = { have: {}, n: {}, t0: 0, picks: [], hint: false, map: false };
+BD.init = () => { BD.have = {}; BD.n = {}; BD.hint = false; BD.map = false; BD.reset(); };
+BD.reset = () => { BD.t0 = performance.now(); BD.picks = []; };
+BD.toast = b => {
+  let t = document.getElementById('toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); }
+  t.innerHTML = `<i>${b.icon}</i><div><small>BADGE EARNED</small><b>${b.name}</b></div>`; t.className = 'show';
+  try { sfx('done'); } catch (e) { } clearTimeout(BD.tt); BD.tt = setTimeout(() => { t.className = ''; }, 3200);
+};
+BD.bump = id => {
+  const b = BADGES.find(x => x.id === id); if (!b || BD.have[id]) return;
+  BD.n[id] = (BD.n[id] || 0) + 1; if (BD.n[id] >= b.need) { BD.have[id] = true; BD.toast(b); }
+  BD.chips();
+};
+BD.chips = () => { const c = document.getElementById('bdChips'); if (c) c.innerHTML = BADGES.map(b => `<i class="${BD.have[b.id] ? 'on' : ''}" title="${b.name}: ${b.desc}">${b.icon}</i>`).join(''); };
+BD.explorer = () => { if (BD.hint && BD.map) { BD.n.explorer = 1; BD.bump('explorer'); } };
+
+/* hook: question loaded -> start the clock */
+const load0 = load; load = function (i) { load0(i); BD.reset(); };
+const reset0 = reset; reset = function () { BD.init(); reset0(); };
+
+/* hook: choices made inside the answer panel (a second, different pick = changed mind) */
+document.addEventListener('click', e => {
+  const el = e.target.closest && e.target.closest('#mAns .opt,#mAns .dl-opt,#mAns .sl-item,#mAns .lv,#mAns .kk,#mAns .rt-t,#mAns .card');
+  if (!el || S.solved || S.review) return;
+  const key = el.dataset.id || el.textContent;
+  if (BD.picks.length && BD.picks[BD.picks.length - 1] !== key) BD.mind = true;
+  BD.picks.push(key);
+}, true);
+
+/* hook: submit */
+document.addEventListener('click', e => {
+  if (!e.target.closest('#bGo')) return;
+  const was = S.solved, view = S.view, dt = (performance.now() - BD.t0) / 1000, mind = !!BD.mind;
+  setTimeout(() => {
+    if (was || !S.solved || S.review) return;
+    if (dt < 10) BD.bump('quick'); else if (dt >= 20) BD.bump('think');
+    if (mind) BD.bump('steady');
+    BD.mind = false;
+  }, 0);
+}, true);
+document.addEventListener('click', e => {
+  if (e.target.closest('#bHint')) setTimeout(() => { if (S.hintVis) { BD.hint = true; BD.explorer(); } }, 0);
+  const mm = e.target.closest('#trail,.minimap'); if (mm) setTimeout(() => { if (mm.classList.contains('big')) { BD.map = true; BD.explorer(); } }, 0);
+}, true);
+
+/* report: badge shelf */
+const report0 = UI.report;
+UI.report = function (p) {
+  report0.call(UI, p);
+  const earned = BADGES.filter(b => BD.have[b.id]).length;
+  const html = `<div class="shelf"><h3>Play-style badges \u00B7 ${earned} of ${BADGES.length}</h3><div class="bds">${BADGES.map(b => {
+    const got = BD.have[b.id], n = Math.min(BD.n[b.id] || 0, b.need);
+    return `<figure class="${got ? 'got' : ''}"><i>${b.icon}</i><b>${b.name}</b><small>${got ? 'Earned!' : b.desc}</small>${got ? '' : `<em>${n}/${b.need}</em>`}</figure>`;
+  }).join('')}</div></div>`;
+  const f = document.querySelector('#ov .facts'); if (f) f.insertAdjacentHTML('beforebegin', html);
+};
+BD.init(); BD.chips();
